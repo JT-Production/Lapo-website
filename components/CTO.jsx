@@ -2,7 +2,7 @@ import React from "react";
 
 export default function CTO() {
   return (
-    <div className="mx-30 mt-12">
+    <div className="mx-30 mt-20">
       <p className="text-5xl w-[800px]">Discover Our Comprehensive Financial Services</p>
 
       <div className="flex justify-end mt-10">
