@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* :root {
+  --background: #ffffff;
+  --foreground: #171717;
+} */
+ 
+@theme {
+  --color-primary: #E58600;
+  --color-secondary: #01984C;
+}
+@font-face {
+  font-family: "aeonik";
+  src: url("../assets/fonts/AeonikTRIAL-Regular.ttf") format("truetype");
+
+}
+
+@font-face {
+  font-family: "aeonik";
+  src: url("/fonts/AeonikTRIAL-Bold.ttf") format("ttf");
+  font-weight: 700;
+  font-style: normal;
+}
+@theme {
+  --font-myfont: "aeonik", sans-serif;
+}
+body{
+  background-color: #EEEEF0;
+
+}
+
+
+
+/* Track A */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Track B starts exactly after Track A */
+@keyframes marquee2 {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-marquee {
+  animation: marquee 18s linear infinite;
+}
+
+.animate-marquee2 {
+  animation: marquee2 18s linear infinite;
+}
