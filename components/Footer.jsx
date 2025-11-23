@@ -41,9 +41,9 @@ export default function Footer() {
             Empowering Your Projects, Enhancing Your Success, Every Step of the Way.
           </p>
           <div className="flex gap-3 mt-5">
-            {socialIcons.map((icon) => (
+            {socialIcons.map((icon, index) => (
               <button
-                key={icon}
+                key={index}
                 className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center hover:bg-white/20 transition"
               >
                 <Image src={icon.icon} alt={icon.alt} className="w-5" width={1000} height={1000} />
