@@ -1,19 +1,31 @@
 "use client";
-import React from "react";
+import React, { useEffect } from "react";
 import Navbar from "./Navbar";
 import Image from "next/image";
-import heroImg from "../assets/images/Dashboard.png";
-import googlePlay from "../assets/images/googleplay.png";
-import appstore from "../assets/images/appstore.png";
+
 import { GoArrowDownRight, GoArrowUpRight } from "react-icons/go";
-import bg from "../assets/images/bglapo.png";
+import AOS from "aos";
+import "aos/dist/aos.css";
 export default function Hero() {
+  useEffect(() => {
+    AOS.init({ duration: 2000, once: true });
+  }, []);
   return (
-    <div className="h-[800px]" style={{ backgroundImage: `url("https://res.cloudinary.com/dmvwjmy23/image/upload/v1763818891/bglapo_eyasm7.png")` , backgroundSize: 'cover', backgroundPosition: 'center' }}>
+    <div
+      className="h-[800px] hero"
+      style={{
+        
+      }}
+    >
       <Navbar />
-      <div className={`lg:mx-30 mx-5 bg-amber-0 rounded-3xl flex flex-col justify-center`} >
+      <div
+        className={`lg:mx-30 mx-5 bg-amber-0 rounded-3xl flex flex-col justify-center`}
+      >
         <div className="grid grid-cols-2 gap-3 pt-10">
-          <div className="flex flex-col gap-2 justify-center mt-30">
+          <div
+            className="flex flex-col gap-2 justify-center mt-30"
+            data-aos="fade-right"
+          >
             <p className="text-7xl">Financial Partner for a Brighter Future</p>
             <p className="text-zinc-500">
               Empowering individuals, businesses, and communities with tailored
@@ -23,16 +35,20 @@ export default function Hero() {
               Open an Account now
             </button>
             <div className="flex mt-2">
-              <Image src={googlePlay} className="w-42" />
-              <Image src={appstore} className="w-42" />
+              <Image src={"https://res.cloudinary.com/dmvwjmy23/image/upload/v1763894674/googleplay_vyrheo.png"}  alt="img" width={1000} height={1000} className="w-42" />
+              <Image src={"https://res.cloudinary.com/dmvwjmy23/image/upload/v1763894675/appstore_heboxt.png"} alt="img" width={1000} height={1000}  className="w-42" />
             </div>
           </div>
 
           <div className="">
             <div className="absolute ">
               <Image
-                src={heroImg}
-                className="h-[700px] w-[600px]  object-contain card floating "
+                src={"https://res.cloudinary.com/dmvwjmy23/image/upload/v1763894676/Dashboard_2_so7z4w.png"}
+                alt="hero"
+                className="h-[700px] w-[700px]  object-contain card floating-xs "
+                data-aos="fade-up"
+                width={1000}
+                height={1000}
               />
               {/* Card 1 */}
               <div className="bg-white absolute top-92 left-0 w-fit p-5 px-6 rounded-lg flex items-start gap-8 shadow-2xl card floating-sm">
