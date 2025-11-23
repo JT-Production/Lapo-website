@@ -53,7 +53,7 @@ export default function StepsScroller() {
         const maxScroll = section.offsetHeight - window.innerHeight;
         const progress = Math.min(Math.max(-rect.top / maxScroll, 0), 1);
 
-        track.style.transform = `translateX(${-progress * totalWidth}px)`;
+        track.style.transform = `translateX(${-progress * totalWidth }px)`;
       }
     };
 
@@ -77,7 +77,7 @@ export default function StepsScroller() {
         </div>
 
         {/* Horizontal Track */}
-        <div className="grid grid-cols-3">
+        <div className="grid grid-cols-3  ">
           <div></div>
           <div
             ref={trackRef}
