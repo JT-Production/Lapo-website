@@ -1,0 +1,226 @@
+# Azure DevOps Pipeline - Next.js 16 Standalone Docker Build & Push
+# Project: lapo-website
+# Container Registry: appdevregistry.azurecr.io
+
+trigger:
+  branches:
+    include:
+      - development
+  paths:
+    include:
+      - 'app/**'
+      - 'components/**'
+      - 'public/**'
+      - 'assets/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.mjs'
+      - 'tailwind.config.js'
+      - 'Dockerfile'
+      - '.dockerignore'
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  imageName: 'core-lapo-website'
+  tag: '$(Build.BuildId)'
+  dockerRegistryServiceConnection: 'core-retail-appdev-sconn'
+  containerRegistry: 'appdevregistry.azurecr.io'
+  dockerfilePath: 'Dockerfile'
+  buildContext: '.'
+
+steps:
+
+  # ============================================
+  # CHECKOUT CODE
+  # ============================================
+  - checkout: self
+    clean: true
+    displayName: '📥 Checkout Code'
+
+  # ============================================
+  # DISPLAY BUILD INFORMATION
+  # ============================================
+  - script: |
+      echo "================================================"
+      echo "Build Information"
+      echo "================================================"
+      echo "Project: lapo-website"
+      echo "Build ID: $(Build.BuildId)"
+      echo "Branch: $(Build.SourceBranchName)"
+      echo "Commit: $(Build.SourceVersion)"
+      echo "Image: $(containerRegistry)/$(imageName):$(tag)"
+      echo "================================================"
+    displayName: '📋 Display Build Info'
+
+  # ============================================
+  # INSTALL NODE.JS
+  # ============================================
+  - task: NodeTool@0
+    displayName: '🔧 Install Node.js 20.x'
+    inputs:
+      versionSpec: '20.x'
+
+  # ============================================
+  # INSTALL DEPENDENCIES & RUN TESTS
+  # ============================================
+  - script: |
+      echo "Installing dependencies..."
+      npm ci
+      echo "Dependencies installed successfully!"
+    displayName: '📦 Install Dependencies'
+
+  - script: |
+      echo "Running ESLint..."
+      npm run lint
+    displayName: '🔍 Run ESLint'
+    continueOnError: true
+
+  # Add tests if you have them in package.json
+  # - script: |
+  #     echo "Running tests..."
+  #     npm run test
+  #   displayName: '🧪 Run Tests'
+  #   continueOnError: true
+
+  # ============================================
+  # DOCKER LOGIN TO ACR
+  # ============================================
+  - task: Docker@2
+    displayName: '🔐 Login to ACR'
+    inputs:
+      command: login
+      containerRegistry: '$(dockerRegistryServiceConnection)'
+
+  # ============================================
+  # BUILD DOCKER IMAGE
+  # ============================================
+  - task: Docker@2
+    displayName: '🐳 Build Docker Image'
+    inputs:
+      command: build
+      repository: '$(containerRegistry)/$(imageName)'
+      dockerfile: '$(dockerfilePath)'
+      buildContext: '$(buildContext)'
+      containerRegistry: '$(dockerRegistryServiceConnection)'
+      tags: |
+        $(tag)
+        latest
+
+  # ============================================
+  # SECURITY SCAN WITH TRIVY
+  # ============================================
+  - script: |
+      echo "Installing Trivy scanner..."
+      sudo apt-get update
+      sudo apt-get install wget apt-transport-https gnupg lsb-release -y
+      wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | sudo apt-key add -
+      echo "deb https://aquasecurity.github.io/trivy-repo/deb $(lsb_release -sc) main" | sudo tee -a /etc/apt/sources.list.d/trivy.list
+      sudo apt-get update
+      sudo apt-get install trivy -y
+      trivy --version
+    displayName: '🔧 Install Trivy Scanner'
+
+  - script: |
+      echo "Scanning image: $(containerRegistry)/$(imageName):$(tag)"
+      trivy image \
+        --severity HIGH,CRITICAL \
+        --exit-code 0 \
+        --format table \
+        $(containerRegistry)/$(imageName):$(tag)
+    displayName: '🔍 Security Scan (High & Critical)'
+    continueOnError: true
+
+  - script: |
+      echo "Generating detailed security report..."
+      trivy image \
+        --severity LOW,MEDIUM,HIGH,CRITICAL \
+        --format json \
+        --output $(Build.ArtifactStagingDirectory)/trivy-report.json \
+        $(containerRegistry)/$(imageName):$(tag) || true
+    displayName: '📊 Generate Security Report'
+    continueOnError: true
+
+  # ============================================
+  # PUSH DOCKER IMAGE TO ACR
+  # ============================================
+  - task: Docker@2
+    displayName: '🚀 Push Docker Image to ACR'
+    inputs:
+      command: push
+      repository: '$(containerRegistry)/$(imageName)'
+      containerRegistry: '$(dockerRegistryServiceConnection)'
+      tags: |
+        $(tag)
+        latest
+
+  # ============================================
+  # DISPLAY PUSH CONFIRMATION
+  # ============================================
+  - script: |
+      echo "================================================"
+      echo "✅ Docker Image Pushed Successfully!"
+      echo "================================================"
+      echo "Image Tags:"
+      echo "  📦 $(containerRegistry)/$(imageName):$(tag)"
+      echo "  📦 $(containerRegistry)/$(imageName):latest"
+      echo "================================================"
+    displayName: '✅ Push Confirmation'
+
+  # ============================================
+  # LIST IMAGES IN ACR
+  # ============================================
+  - task: AzureCLI@2
+    displayName: '📋 List Recent ACR Images'
+    inputs:
+      azureSubscription: 'core-retail-sconn'
+      scriptType: 'bash'
+      scriptLocation: 'inlineScript'
+      inlineScript: |
+        echo "Listing recent images in ACR..."
+        az acr repository show-tags \
+          --name appdevregistry \
+          --repository $(imageName) \
+          --orderby time_desc \
+          --output table \
+          --top 10 || echo "Unable to list images"
+    continueOnError: true
+
+  # ============================================
+  # PUBLISH SECURITY REPORT
+  # ============================================
+  - task: PublishBuildArtifacts@1
+    displayName: '📤 Publish Security Report'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/trivy-report.json'
+      ArtifactName: 'security-reports'
+      publishLocation: 'Container'
+    condition: always()
+    continueOnError: true
+
+  # ============================================
+  # PUBLISH BUILD INFO (Optional)
+  # ============================================
+  - script: |
+      echo "Creating build info file..."
+      cat > $(Build.ArtifactStagingDirectory)/build-info.txt << EOF
+      Build Information
+      ==================
+      Project: lapo-website
+      Build ID: $(Build.BuildId)
+      Branch: $(Build.SourceBranchName)
+      Commit: $(Build.SourceVersion)
+      Image: $(containerRegistry)/$(imageName):$(tag)
+      Build Date: $(date)
+      ==================
+      EOF
+    displayName: '📝 Create Build Info'
+
+  - task: PublishBuildArtifacts@1
+    displayName: '📤 Publish Build Info'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/build-info.txt'
+      ArtifactName: 'build-info'
+      publishLocation: 'Container'
+    continueOnError: true
