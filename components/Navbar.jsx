@@ -1,10 +1,28 @@
-import Link from 'next/link'
-import React from 'react'
-import logo from '../assets/images/lapo-logo.png'
-import Image from 'next/image'
+"use client";
 
+import Link from "next/link";
+import React, { useState, useEffect } from "react";
+import logo from "../assets/images/lapo-logo.png";
+import Image from "next/image";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 export default function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    AOS.init();
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <div className={`mx-30  mt-2  bg-no-repeat bg-cover bg-center `}>
         <div className='bg-[#FFCA95] p-3.5 px-7 flex justify-between items-center rounded-[40px] shadow-md'>
@@ -23,7 +41,7 @@ export default function Navbar() {
            
 
         </div>
-         
-    </div>
-  )
+      </div>
+    
+  );
 }

@@ -5,7 +5,10 @@
   --foreground: #171717;
 } */
 
+
 @theme {
+  --color-primary: #e58600;
+  --color-secondary: #01984c;
   --color-primary: #e58600;
   --color-secondary: #01984c;
 }
@@ -25,6 +28,8 @@
 }
 body {
   background-color: #eeeef0;
+body {
+  background-color: #eeeef0;
 }
 
 /* Track A */
@@ -35,10 +40,22 @@ body {
   100% {
     transform: translateX(-100%);
   }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
 /* Track B starts exactly after Track A */
 @keyframes marquee2 {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
   0% {
     transform: translateX(100%);
   }
