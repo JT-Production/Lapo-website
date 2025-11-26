@@ -19,7 +19,7 @@ const socialIcons = [
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#151515] text-white  p overflow-hidden mt-30 pt-10">
+    <footer className="relative bg-[#151515] text-white  w-full overflow-hidden mt-30 pt-10 ">
       {/* Background gradients */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
         <Image
@@ -31,7 +31,7 @@ export default function Footer() {
         />
       </div>
 
-      <div className="relative containe mx-auto px-2 md:px-4 lg:px-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="relative containe mx-auto px-4 md:px-4 lg:px-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
         {/* Logo + Description */}
         <div>
           <div className="flex items-center gap-2 mb-4">
@@ -84,16 +84,13 @@ export default function Footer() {
         </div>
 
 
-      <div className="relative container mx-auto px-6 md:px-12 lg:px-20 mt-12 flex flex-col items-start md:items-end">
-        <div className="bg-white/10 backdrop-blur-lg p-6 rounded-2xl w-[400px] md:w-auto text-left md:text-right scale-150">
-          <p className="text-white mb-4 font-medium">Download our App</p>
-          <div className="flex flex-col  gap-4 ">
-            <Image src={google} alt="google play" className="w-[100px] scale-" width={1000} height={1000} />
-            <Image src={app} alt="app store" className="w-[100px]" width={1000} height={1000} />
-            {/* <button className="flex items-center gap-3 bg-white/20 px-4 py-2 rounded-xl hover:bg-white/30 transition">
-              <Image src="/appstore.svg" alt="appstore" width={30} height={30} />
-              <span className="text-sm">Download on the<br /><strong>App Store</strong></span>
-            </button> */}
+      <div className="relative container mx-auto  mt-12 flex flex-col md:items-center items-start  ">
+        <div className="bg-white/10 backdrop-blur-lg p-6  rounded-2xl md:w-full md:min--[1000px] text-left md:text-right">
+          <p className="text-white mb-4 font-medium text-center">Download our App</p>
+          <div className="flex flex-col  gap-4 cursor-pointer">
+            <Image src={google} alt="google play" className="w-[200px] " width={1000} height={1000} />
+            <Image src={app} alt="app store" className="w-[200px]" width={1000} height={1000} />
+           
           </div>
         </div>
       </div>
