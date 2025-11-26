@@ -25,6 +25,7 @@ export default function Footer() {
         <Image
           src={pattern}
           alt="footer gradient"
+          // height={1000}
           fill
           className="object-cover opacity-80"
         />
@@ -41,9 +42,9 @@ export default function Footer() {
             Empowering Your Projects, Enhancing Your Success, Every Step of the Way.
           </p>
           <div className="flex gap-3 mt-5">
-            {socialIcons.map((icon) => (
+            {socialIcons.map((icon, index) => (
               <button
-                key={icon}
+                key={index}
                 className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center hover:bg-white/20 transition"
               >
                 <Image src={icon.icon} alt={icon.alt} className="w-5" width={1000} height={1000} />
@@ -56,8 +57,8 @@ export default function Footer() {
         <div>
           <h3 className="font-semibold text-lg mb-4">Home</h3>
           <ul className="space-y-3 text-gray-300">
-            {['Product Features', 'Benefits', 'How To Use', 'Key Features', 'Pricing', 'Testimonials', "FAQ's"].map((item) => (
-              <li key={item} className="hover:text-white cursor-pointer transition">{item}</li>
+            {['Product Features', 'Benefits', 'How To Use', 'Key Features', 'Pricing', 'Testimonials', "FAQ's"].map((item, index) => (
+              <li key={index} className="hover:text-white cursor-pointer transition">{item}</li>
             ))}
           </ul>
         </div>

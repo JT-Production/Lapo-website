@@ -1,122 +1,183 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Navbar from "./Navbar";
 import Image from "next/image";
-import heroImg from "../assets/images/Dashboard.png";
+import heroImg from "../assets/images/dashboard.png";
 import googlePlay from "../assets/images/googleplay.png";
 import appstore from "../assets/images/appstore.png";
 import { GoArrowDownRight, GoArrowUpRight } from "react-icons/go";
-import bg from "../assets/images/bglapo.png";
+import cbn from "../assets/images/cbn.png";
+import mascot from "../assets/images/hero-mascot.png";
+import { VscVerifiedFilled } from "react-icons/vsc";
+import phone from "../assets/images/phonee.png";
+import oldwoman from "../assets/images/oldwoman.png";
+
 export default function Hero() {
+  const image = [mascot, phone, oldwoman];
+  const [imageUrl, setImageUrl] = useState(mascot);
+  const [change, setChange] = useState(false);
+  const [yearsCount, setYearsCount] = useState(0);
+  const [revenueCount, setRevenueCount] = useState(0);
+  const [usersCount, setUsersCount] = useState(0);
+
+  useEffect(() => {
+    let index = 0;
+    const interval = setInterval(() => {
+      setChange(true);
+      setTimeout(() => {
+        index = (index + 1) % image.length;
+        setImageUrl(image[index]);
+        setChange(false);
+      }, 300);
+    }, 5000);
+   
+    setImageUrl(mascot);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const countUp = (target, setter, duration = 2000) => {
+      let start = 0;
+      const increment = target / (duration / 16);
+      const timer = setInterval(() => {
+        start += increment;
+        if (start >= target) {
+          setter(target);
+          clearInterval(timer);
+        } else {
+          setter(Math.floor(start));
+        }
+      }, 16);
+    };
+
+    countUp(30, setYearsCount);
+    countUp(25, setRevenueCount);
+    countUp(16, setUsersCount);
+  }, []);
+
   return (
-    <div className="h-[800px]" style={{ backgroundImage: `url("https://res.cloudinary.com/dmvwjmy23/image/upload/v1763818891/bglapo_eyasm7.png")` , backgroundSize: 'cover', backgroundPosition: 'center' }}>
+    <div
+      className="h-screen "
+      style={{
+        backgroundImage:
+          "linear-gradient(rgba(0,0,0,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.05) 1px, transparent 1px)",
+        backgroundSize: "60px 60px",
+      }}
+    >
       <Navbar />
-      <div className={`lg:mx-30 mx-5 bg-amber-0 rounded-3xl flex flex-col justify-center`} >
-        <div className="grid grid-cols-2 gap-3 pt-10">
-          <div className="flex flex-col gap-2 justify-center mt-30">
-            <p className="text-7xl">Financial Partner for a Brighter Future</p>
-            <p className="text-zinc-500">
+      <div className="grid grid-cols-4 gap- lg:mx-30 md:10 mx-5 items-end">
+        <div className="flex flex-col justify-between h-[450px] w-[400px]">
+          <div className="">
+            <h1 className="text-4xl md:text-3xl leading-tight z-30">
+              Open your{" "}
+              <span className="inline-block relative">
+                <span className="invisible">Dreamm</span>
+                <span
+                  className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 px-3 py-1 rounded-md font-bold text-white bg-primary shadow-md -rotate-4 sm:-rotate-4 -translate-y-1 sm:-translate-y-2 whitespace-nowrap"
+                  style={{ transformOrigin: "50% 50%" }}
+                >
+                  Dream
+                </span>
+              </span>{" "}
+              Account {/* <br className="hidden md:block" /> */}
+              with Cards & Online Banking
+            </h1>{" "}
+            <p className="text-zinc-400">
               Empowering individuals, businesses, and communities with tailored
               financial solutions for over 30 years
             </p>
-            <button className="bg-primary text-white px-5 py-2.5 w-fit rounded-4xl mt-2">
-              Open an Account now
-            </button>
-            <div className="flex mt-2">
-              <Image src={googlePlay} className="w-42" />
-              <Image src={appstore} className="w-42" />
-            </div>
           </div>
-
-          <div className="">
-            <div className="absolute ">
+          <div className="space-y-4">
+            <div className="flex gap-2">
               <Image
-                src={heroImg}
-                className="h-[700px] w-[600px]  object-contain card floating "
+                src={googlePlay}
+                alt="Google Play Store"
+                width={1000}
+                height={1000}
+                className="h-12 w-fit object-contain"
               />
-              {/* Card 1 */}
-              <div className="bg-white absolute top-92 left-0 w-fit p-5 px-6 rounded-lg flex items-start gap-8 shadow-2xl card floating-sm">
-                <div className="flex flex-col gap-2">
-                  <p className="text-sm">Total Income</p>
-                  <p className="text-3xl text-secondary">₦93,560.00</p>
-                </div>
-                <span className="p-3 bg-secondary rounded-4xl">
-                  <GoArrowUpRight className=" text-white " />
-                </span>
+              <Image
+                src={appstore}
+                alt="Apple App Store"
+                width={1000}
+                height={1000}
+                className="h-12 w-fit  object-contain"
+              />
+            </div>
+            <Image
+              src={cbn}
+              alt="CBN Licensed"
+              width={1000}
+              height={1000}
+              className="h- w-78  object-contain mix-blend-multiply"
+            />
+          </div>
+        </div>
+        {/* hero image */}
+        <div className="col-span-2 ">
+          <Image
+            src={imageUrl}
+            alt="mascot"
+            width={1000}
+            height={1000}
+            style={{ width: "900px" }}
+            className={` object-contain h-[600px] `}
+          />
+
+          {/* Card 1 */}
+          <div
+            className="bg-white absolute top-[500px] right-98 w-fit p-5 px-6 rounded-lg flex items-start gap-8 shadow-2xl card animate-bounce"
+            style={{ animationDuration: "7s" }}
+          >
+            <div className="flex flex-col gap-2">
+              <p className="text-sm">Total Income</p>
+              <p className="text-3xl text-secondary">₦93,560.00</p>
+            </div>
+            <span className="p-3 bg-secondary rounded-4xl">
+              <GoArrowUpRight className=" text-white " />
+            </span>
+          </div>
+          {/* Card 2 */}
+          <div
+            className="bg-white absolute top-92 left-98 w-fit p-5 px-6 rounded-lg flex items-start gap-8 shadow-2xl card animate-bounce"
+            style={{ animationDuration: "5s", animationDelay: "0.5s" }}
+          >
+            <div className="flex flex-col gap-2">
+              <p className="text-sm">Total Expenses</p>
+              <p className="text-3xl text-primary">₦87,560.00</p>
+            </div>
+            <span className="p-3 bg-primary rounded-4xl">
+              <GoArrowDownRight className=" text-white " />
+            </span>
+          </div>
+        </div>
+        <div>
+          <div className="flex flex-col gap-12 bg-amber-00 h-[450px] items-center ">
+            <div>
+              <p className="text-5xl text-center font-bold text-primary  mb-2">
+                {yearsCount}+
+              </p>
+
+              <div className="flex gap-1 items-center">
+                <p>Years of Service</p>
               </div>
-              {/* Card 2 */}
-              <div className="bg-white absolute top-62 left-98 w-fit p-5 px-6 rounded-lg flex items-start gap-8 shadow-2xl card floating-xs">
-                <div className="flex flex-col gap-2">
-                  <p className="text-sm">Total Expenses</p>
-                  <p className="text-3xl text-primary">₦87,560.00</p>
-                </div>
-                <span className="p-3 bg-primary rounded-4xl">
-                  <GoArrowDownRight className=" text-white " />
-                </span>
+            </div>
+            <div className="flex flex-col items-center">
+              <p className="text-5xl font-bold text-primary  mb-2">${revenueCount}M+</p>
+              <div className="flex gap-1 items-center">
+                <p className=" ">Yearly Revenue</p>
               </div>
-              {/* <div className="absolute top-72 left-20 w-fit p-5 px-6 rounded-lg flex items-start gap-8 shadow-2xl card floating-sm">
-                <div className="flex flex-col gap-2">
-                  <p className="text-sm">Net Profit</p>
-                  <p className="text-3xl text-secondary">₦6,000.00</p>
-                </div>
-                <span className="p-3 bg-secondary rounded-4xl">
-                  <GoArrowUpRight className=" text-white " />
-                </span>
-              </div> */}
+            </div>
+            <div className="flex flex-col items-center">
+              <p className="text-5xl font-bold text-primary  mb-2">{usersCount}M</p>
+
+              <div className="flex gap-1 items-center">
+                <p>Total Users</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .floating,
-        .floating-sm,
-        .floating-xs {
-          will-change: transform, opacity;
-          transform-origin: center;
-          transition: transform 300ms ease;
-        }
-        .floating {
-          animation: float 6s ease-in-out infinite;
-        }
-        .floating-sm {
-          animation: float 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-          animation-delay: 0.2s;
-        }
-        .floating-xs {
-          animation: float 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-          animation-delay: 0.4s;
-        }
-        .card {
-          border-radius: 12px;
-        }
-        .card:hover {
-          transform: translateY(-6px) scale(1.02);
-          box-shadow: 0 20px 40px rgba(2, 6, 23, 0.12);
-        }
-        @keyframes float {
-          0% {
-            transform: translateY(0px) rotate(0.01deg);
-            opacity: 1;
-          }
-          25% {
-            transform: translateY(-10px) translateX(4px) rotate(-0.25deg);
-            opacity: 0.98;
-          }
-          50% {
-            transform: translateY(-18px) translateX(6px) rotate(-0.5deg);
-            opacity: 1;
-          }
-          75% {
-            transform: translateY(-10px) translateX(3px) rotate(0.25deg);
-            opacity: 0.99;
-          }
-          100% {
-            transform: translateY(0px) rotate(0.01deg);
-            opacity: 1;
-          }
-        }
-      `}</style>
     </div>
   );
 }

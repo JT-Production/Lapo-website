@@ -4,15 +4,14 @@
   --background: #ffffff;
   --foreground: #171717;
 } */
- 
+
 @theme {
-  --color-primary: #E58600;
-  --color-secondary: #01984C;
+  --color-primary: #e58600;
+  --color-secondary: #01984c;
 }
 @font-face {
   font-family: "aeonik";
   src: url("../assets/fonts/AeonikTRIAL-Regular.ttf") format("truetype");
-
 }
 
 @font-face {
@@ -24,23 +23,28 @@
 @theme {
   --font-myfont: "aeonik", sans-serif;
 }
-body{
-  background-color: #EEEEF0;
-
+body {
+  background-color: #eeeef0;
 }
-
-
 
 /* Track A */
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-100%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
 /* Track B starts exactly after Track A */
 @keyframes marquee2 {
-  0% { transform: translateX(100%); }
-  100% { transform: translateX(0); }
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 
 .animate-marquee {
@@ -49,4 +53,11 @@ body{
 
 .animate-marquee2 {
   animation: marquee2 18s linear infinite;
+}
+
+.ctobg {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: top;
+  height: 500px;
 }

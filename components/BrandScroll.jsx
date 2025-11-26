@@ -27,7 +27,7 @@ export default function LogoScroller() {
       <div className="flex gap-20 animate-marquee whitespace-nowrap">
         {logos.map((logo, i) => (
           <div key={i} className="flex items-center gap-2 shrink-0">
-            <Image src={logo} className="w-48 h-auto" />
+            <Image src={logo} width={1000} height={1000} alt='' className="w-48 h-auto" />
            
           </div>
         ))}
@@ -37,7 +37,7 @@ export default function LogoScroller() {
       <div className="flex gap-20 animate-marquee2 whitespace-nowrap absolute top-4 left-0">
         {logos.map((logo, i) => (
           <div key={i} className="flex items-center gap-2 shrink-0">
-            <Image src={logo} className="w-48 h-auto" />
+            <Image src={logo} width={1000} height={1000} alt='' className="w-48 h-auto" />
 
           </div>
         ))}
