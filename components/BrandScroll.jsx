@@ -18,7 +18,7 @@ export default function LogoScroller() {
   ];
 
   return (
-     <div className="relative overflow-hidden bg-[#d87c00] py-5 rounded-full mx-30 mt-20">
+     <div className="relative overflow-hidden bg-[#d87c00] py-5 rounded-full lg:mx-30 md:mx-10 mx-5 mt-20">
       {/* Fades */}
       <div className="pointer-events-none absolute left-0 top-0 h-full w-28 bg-gradient-to-r from-[#d87c00] to-transparent z-20" />
       <div className="pointer-events-none absolute right-0 top-0 h-full w-28 bg-gradient-to-l from-[#d87c00] to-transparent z-20" />
@@ -27,17 +27,17 @@ export default function LogoScroller() {
       <div className="flex gap-20 animate-marquee whitespace-nowrap">
         {logos.map((logo, i) => (
           <div key={i} className="flex items-center gap-2 shrink-0">
-            <Image src={logo} width={1000} height={1000} alt='' className="w-48 h-auto" />
+            <Image src={logo} width={1000} height={1000} alt='' className="md:w-48 w-32 h-auto" />
            
           </div>
         ))}
       </div>
 
       {/* SECOND TRACK (This is the key for true looping) */}
-      <div className="flex gap-20 animate-marquee2 whitespace-nowrap absolute top-4 left-0">
+      <div className="flex gap-20 animate-marquee2 whitespace-nowrap absolute top-5 left-3">
         {logos.map((logo, i) => (
           <div key={i} className="flex items-center gap-2 shrink-0">
-            <Image src={logo} width={1000} height={1000} alt='' className="w-48 h-auto" />
+            <Image src={logo} width={1000} height={1000} alt='' className="md:w-48 w-32 h-auto" />
 
           </div>
         ))}

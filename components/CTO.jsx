@@ -1,4 +1,5 @@
-import React from "react";
+"use client"
+import React, { useEffect, useRef, useState } from "react";
 import bg1 from "../assets/images/ctobg1.png";
 import phone from "../assets/images/phone.png";
 import Image from "next/image";
