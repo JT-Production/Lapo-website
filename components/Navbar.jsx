@@ -6,7 +6,6 @@ import logo from "../assets/images/lapo-logo.png";
 import Image from "next/image";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { GiHamburgerMenu } from "react-icons/gi";
 import { AiOutlineMenu } from "react-icons/ai";
 import { AiOutlineClose } from "react-icons/ai";
 

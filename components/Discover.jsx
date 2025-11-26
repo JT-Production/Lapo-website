@@ -2,7 +2,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import savings from "../assets/images/savings.png";
 import { FiBox } from "react-icons/fi";
-import { p } from "framer-motion/client";
 import { BiChevronLeft, BiChevronRight } from "react-icons/bi";
 import Image from "next/image";
 export default function Discover() {

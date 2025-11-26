@@ -4,7 +4,6 @@ import fill from "../assets/images/Fill.png";
 import verify from "../assets/images/Verify.png";
 import fund from "../assets/images/Fund.png";
 import Image from "next/image";
-// import fill from "../assets/images/Fill.png";
 
 const steps = [
   {

@@ -2,15 +2,15 @@
 import React, { useEffect, useState } from "react";
 import Navbar from "./Navbar";
 import Image from "next/image";
-import heroImg from "../assets/images/dashboard.png";
 import googlePlay from "../assets/images/googleplay.png";
 import appstore from "../assets/images/appstore.png";
 import { GoArrowDownRight, GoArrowUpRight } from "react-icons/go";
 import cbn from "../assets/images/cbn.png";
 import mascot from "../assets/images/hero-mascot.png";
-import { VscVerifiedFilled } from "react-icons/vsc";
 import phone from "../assets/images/phonee.png";
 import oldwoman from "../assets/images/oldwoman.png";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 export default function Hero() {
   const image = [mascot, phone, oldwoman];
@@ -55,6 +55,15 @@ export default function Hero() {
     countUp(16, setUsersCount);
   }, []);
 
+   useEffect(() => {
+      AOS.init();
+    }, []);
+const imageData = {
+  [mascot.src]: "Mascot illustration representing the brand",
+  [phone.src]: "Mobile banking phone interface",
+  [oldwoman.src]: "Elderly woman smiling while using banking services",
+};
+
   return (
     <div
       className="lg:h-screen "
@@ -66,8 +75,8 @@ export default function Hero() {
     >
       <Navbar />
       <div className="grid lg:grid-cols-4 md:grid-cols-3 gap- lg:mx-30 md:10 mx-5 items-end  ">
-        <div className="flex flex-col md:justify-between h-[450px] w-[300px] max-w-[400px] md:w-[400px] justify-center ">
-          <div className="">
+        <div className="flex flex-col md:justify-between h-[450px] w-[300px] max-w-[400px] md:w-[400px] justify-center " >
+          <div className="" data-aos="fade-left">
             <h1 className="text-3xl md:text-3xl leading-tight z-30 ">
               Open your{" "}
               <span className="inline-block relative animate-bounce">
@@ -117,7 +126,7 @@ export default function Hero() {
         <div className="col-span-2 place-self-start  max-w-[400x] md:max-w-full">
           <Image
             src={imageUrl}
-            alt="mascot"
+            alt={imageData[imageUrl.src] || "Banking hero image"}
             width={1000}
             height={1000}
             // style={{ width: "900px" }}
