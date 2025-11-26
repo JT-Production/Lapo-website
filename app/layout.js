@@ -6,9 +6,14 @@ export const myFont = localFont({
   src: [
     {
       path: '../assets/fonts/AeonikTRIAL-Regular.ttf',
-      // weight: '400',
-      // style: 'normal',
+      weight: '400',
+      style: 'normal',
     },
+    {
+      path: '../assets/fonts/AeonikTRIAL-Bold.ttf',
+      weight: '700',
+      style: 'normal',
+    }
    
   ],
   variable: '--font-myFont', // optional: for CSS variable

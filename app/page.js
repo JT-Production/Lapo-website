@@ -1,13 +1,12 @@
 import LogoScroller from "@/components/BrandScroll";
+import Carosuel from "@/components/Carosuel";
 import CTO from "@/components/CTO";
-import CTO3 from "@/components/CTO3";
-import CTO4 from "@/components/CTO4";
+import CTO2 from "@/components/CTO2";
+import Discover from "@/components/Discover";
 import Footer from "@/components/Footer";
 import Grid from "@/components/Grid";
 import Hero from "@/components/Hero";
-import Bento from "@/components/Bento";
-
-
+import Step from "@/components/Step";
 
 export default function Home() {
   
@@ -16,13 +15,10 @@ export default function Home() {
     <Hero/>
     <LogoScroller/>
     <CTO/>
-    <Grid/>
-    <Bento/>
-  
-    {/* <CTO2/> */}
-    <CTO3/>
-    {/* <StepsScroller/>  */}
-   <CTO4/>
+    <CTO2/>
+    <Carosuel/>
+    <Step/>
+    <Discover/>
    <Footer/>
       </main>
   );

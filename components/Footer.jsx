@@ -25,6 +25,7 @@ export default function Footer() {
         <Image
           src={pattern}
           alt="footer gradient"
+          // height={1000}
           fill
           className="object-cover opacity-80"
         />
@@ -56,8 +57,8 @@ export default function Footer() {
         <div>
           <h3 className="font-semibold text-lg mb-4">Home</h3>
           <ul className="space-y-3 text-gray-300">
-            {['Product Features', 'Benefits', 'How To Use', 'Key Features', 'Pricing', 'Testimonials', "FAQ's"].map((item) => (
-              <li key={item} className="hover:text-white cursor-pointer transition">{item}</li>
+            {['Product Features', 'Benefits', 'How To Use', 'Key Features', 'Pricing', 'Testimonials', "FAQ's"].map((item, index) => (
+              <li key={index} className="hover:text-white cursor-pointer transition">{item}</li>
             ))}
           </ul>
         </div>

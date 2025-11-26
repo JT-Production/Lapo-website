@@ -5,7 +5,10 @@
   --foreground: #171717;
 } */
 
+
 @theme {
+  --color-primary: #e58600;
+  --color-secondary: #01984c;
   --color-primary: #e58600;
   --color-secondary: #01984c;
 }
@@ -25,10 +28,18 @@
 }
 body {
   background-color: #eeeef0;
+body {
+  background-color: #eeeef0;
 }
 
 /* Track A */
 @keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
   0% {
     transform: translateX(0);
   }
@@ -45,6 +56,12 @@ body {
   100% {
     transform: translateX(0);
   }
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 
 .animate-marquee {
@@ -55,8 +72,9 @@ body {
   animation: marquee2 18s linear infinite;
 }
 
-.hero {
-  background-image: url("https://res.cloudinary.com/dmvwjmy23/image/upload/v1763818891/bglapo_eyasm7.png");
-  background-size: "cover";
-  background-position: "center";
+.ctobg {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: top;
+  height: 500px;
 }
