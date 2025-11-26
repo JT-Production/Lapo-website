@@ -2,7 +2,6 @@
 import React, { useEffect } from "react";
 import people from "../assets/images/people.png";
 import sucess from "../assets/images/sucess.png";
-import poss from "../assets/images/pos.png";
 import Image from "next/image";
 import mock1 from "../assets/images/mock2.png";
 import { GoDotFill } from "react-icons/go";
