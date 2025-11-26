@@ -5,7 +5,7 @@ import { VscVerifiedFilled } from "react-icons/vsc";
 
 export default function Step() {
   return (
-    <div className="bg-[#012413] md:h-screen mt-30 p-10 text-white">
+    <div className="bg-[#012413] lg:h-screen mt-30 p-10 text-white">
       <div className="lg:mx-30">
         <p className="md:text-5xl text-3xl text-center mb-10">
           Unlock Your Financial <br /> Potential

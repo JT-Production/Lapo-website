@@ -57,7 +57,7 @@ export default function Hero() {
 
   return (
     <div
-      className="h-screen "
+      className="lg:h-screen "
       style={{
         backgroundImage:
           "linear-gradient(rgba(0,0,0,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.05) 1px, transparent 1px)",
@@ -65,15 +65,15 @@ export default function Hero() {
       }}
     >
       <Navbar />
-      <div className="grid grid-cols-4 gap- lg:mx-30 md:10 mx-5 items-end">
-        <div className="flex flex-col justify-between h-[450px] w-[400px]">
+      <div className="grid lg:grid-cols-4 md:grid-cols-3 gap- lg:mx-30 md:10 mx-5 items-end  ">
+        <div className="flex flex-col md:justify-between h-[450px] w-[300px] max-w-[400px] md:w-[400px] justify-center ">
           <div className="">
-            <h1 className="text-4xl md:text-3xl leading-tight z-30">
+            <h1 className="text-3xl md:text-3xl leading-tight z-30 ">
               Open your{" "}
-              <span className="inline-block relative">
+              <span className="inline-block relative animate-bounce">
                 <span className="invisible">Dreamm</span>
                 <span
-                  className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 px-3 py-1 rounded-md font-bold text-white bg-primary shadow-md -rotate-4 sm:-rotate-4 -translate-y-1 sm:-translate-y-2 whitespace-nowrap"
+                  className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 px-3 py-1 rounded-md font-bold text-white bg-primary shadow-md -rotate-4 sm:-rotate-4 -translate-y-2 sm:-translate-y-2 whitespace-nowrap"
                   style={{ transformOrigin: "50% 50%" }}
                 >
                   Dream
@@ -87,7 +87,7 @@ export default function Hero() {
               financial solutions for over 30 years
             </p>
           </div>
-          <div className="space-y-4">
+          <div className="space-y-4 mt-5">
             <div className="flex gap-2">
               <Image
                 src={googlePlay}
@@ -114,45 +114,45 @@ export default function Hero() {
           </div>
         </div>
         {/* hero image */}
-        <div className="col-span-2 ">
+        <div className="col-span-2 place-self-start  max-w-[400x] md:max-w-full">
           <Image
             src={imageUrl}
             alt="mascot"
             width={1000}
             height={1000}
-            style={{ width: "900px" }}
-            className={` object-contain h-[600px] `}
+            // style={{ width: "900px" }}
+            className={` object-contain md:h-[600px] h-[500px]`}
           />
 
           {/* Card 1 */}
           <div
-            className="bg-white absolute top-[500px] right-98 w-fit p-5 px-6 rounded-lg flex items-start gap-8 shadow-2xl card animate-bounce"
+            className="bg-white absolute md:top-[500px] md:right-98 right-38 top-[800px] right[400px] w-fit md:p-5 md:px-6 p-3 rounded-lg flex items-start gap-8 shadow-2xl card animate-bounce"
             style={{ animationDuration: "7s" }}
           >
             <div className="flex flex-col gap-2">
               <p className="text-sm">Total Income</p>
-              <p className="text-3xl text-secondary">₦93,560.00</p>
+              <p className="md:text-3xl text-2xl text-secondary">₦93,560.00</p>
             </div>
-            <span className="p-3 bg-secondary rounded-4xl">
+            <span className="md:p-3 p-2 bg-secondary rounded-4xl">
               <GoArrowUpRight className=" text-white " />
             </span>
           </div>
           {/* Card 2 */}
           <div
-            className="bg-white absolute top-92 left-98 w-fit p-5 px-6 rounded-lg flex items-start gap-8 shadow-2xl card animate-bounce"
+            className="bg-white absolute md:top-92 top-[500px] lg:left-98 md:left-[650px] left-44 w-fit md:p-5 md:px-6  p-3 rounded-lg flex items-start gap-8 shadow-2xl card animate-bounce"
             style={{ animationDuration: "5s", animationDelay: "0.5s" }}
           >
             <div className="flex flex-col gap-2">
               <p className="text-sm">Total Expenses</p>
-              <p className="text-3xl text-primary">₦87,560.00</p>
+              <p className="md:text-3xl text-2xl text-primary">₦87,560.00</p>
             </div>
-            <span className="p-3 bg-primary rounded-4xl">
+            <span className="md:p-3 p-1 bg-primary rounded-4xl">
               <GoArrowDownRight className=" text-white " />
             </span>
           </div>
         </div>
-        <div>
-          <div className="flex flex-col gap-12 bg-amber-00 h-[450px] items-center ">
+        <div className="md:col-span-2 lg:col-span-1 col-span-1 md:w-[800px] lg:w-auto w-full bg-amber-00 mt-10">
+          <div className="flex lg:flex-col gap-12 bg-amber-00 lg:h-[450px] bg-amber-00 w-full items-center justify-center  bg-amber-00 mt-10">
             <div>
               <p className="text-5xl text-center font-bold text-primary  mb-2">
                 {yearsCount}+

@@ -135,7 +135,7 @@ export default function Discover() {
                 className="bg-white w-full overflow-x-hidden snap-x snap-mandatory p-4 md:p-6 flex gap-6 px-6 md:px-4 py-6 scrollbar-hide rounded-2xl md:rounded-4xl"
             >
                 {data.map((details, index) => (
-                    <div className="min-w-full grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-2 px-2 md:px-10" key={index}>
+                    <div className={`min-w-full grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-2 px-4 md:px-10 ${index === 1 ? "ml-4" : ""}`} key={index}>
                         <div className="space-y-6 md:space-y-10">
                             <p className="text-2xl md:text-3xl lg:text-4xl md:w-[400px] mt-5">
                                 {details.title}
