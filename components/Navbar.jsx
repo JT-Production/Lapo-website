@@ -35,7 +35,7 @@ export default function Navbar() {
   ];
 
   return (
-    <div className={`${isScrolled ? "fixed mt-5 z-[9999] right-0 left-0 mx-5 lg:mx-30 md:mx-10" : "lg:mx-30 md:mx-10 mx-5 mt-2"} bg-no-repeat bg-cover bg-center`}>
+    <div className={`${isScrolled ? "fixed mt-5 z-[9999] right-0 left-0 mx-5 lg:mx-30 md:mx-10" : "lg:mx-30 md:mx-10 mx-5 mt-2"} bg-no-repeat bg-cover bg-center`} data-aos="fade-down">
       <div className={`bg-[#FFCA95] p-3.5 px-7 flex justify-between items-center rounded-[40px] shadow-md`} data-aos={`${isScrolled ? "fade-down" : undefined}`}>
         <Link href={"/"}><Image src={logo} className='w-28' width={1000} height={1000}/></Link>
         
@@ -69,7 +69,7 @@ export default function Navbar() {
           </ul>
           <div className='flex flex-col gap-2 mt-4 w-fit'>
             <button className='border-2 border-primary py-2.5 px-6 rounded-4xl text-sm cursor-pointer'>Sign in</button>
-            <button className='bg-primary text-white rounded-4xl px-8 py-3 text-sm cursor-pointer'>Join LAO</button>
+            <button className='bg-primary text-white rounded-4xl px-8 py-3 text-sm cursor-pointer'>Join LAPO</button>
           </div>
         </div>
       </div>

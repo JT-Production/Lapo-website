@@ -10,8 +10,8 @@ export default function Step() {
         <p className="md:text-5xl text-3xl text-center mb-10">
           Unlock Your Financial <br /> Potential
         </p>
-        <div className="grid md:grid-cols-3 gap-18  items-center mt-5  h-[80%] ">
-          <div className="space-y-4">
+        <div className="grid md:grid-cols-3 gap-18  items-center mt-5  h-[80%] "  >
+          <div className="space-y-4" data-aos="fade-up">
             <p className="md:text-3xl text-2xl" >
               Shop. <span className="text-primary">Pay</span>. Withdraw
             </p>
@@ -24,7 +24,7 @@ export default function Step() {
               Get started Now
             </button>
           </div>
-          <div>
+          <div data-aos="fade-up" data-aos-delay="500">
             <Image
               src={cardd}
               alt="card"
@@ -32,7 +32,7 @@ export default function Step() {
               className="lg:w-[900px] lg:h-[500px] md:h-[370px] h-[400px] w-[300px] object-cover  rounded-xl  "
             />
           </div>
-          <div className="flex flex-col  gap-12">
+          <div className="flex flex-col  gap-12" data-aos="fade-left">
             <div>
               <p className="text-4xl  mb-2">Step 1</p>
 
