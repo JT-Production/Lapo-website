@@ -13,7 +13,11 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 
 export default function Hero() {
-  const image = [mascot, phone, oldwoman];
+  // const image = [mascot, phone, oldwoman];
+    const image = [{image: mascot, alt:'text'},
+    {image: phone, alt:'text'},
+      {image: oldwoman, alt:'text'},
+    ];
   const [imageUrl, setImageUrl] = useState(mascot);
   const [change, setChange] = useState(false);
   const [yearsCount, setYearsCount] = useState(0);
@@ -26,7 +30,7 @@ export default function Hero() {
       setChange(true);
       setTimeout(() => {
         index = (index + 1) % image.length;
-        setImageUrl(image[index]);
+        setImageUrl(image[index].image);
         setChange(false);
       }, 300);
     }, 5000);
@@ -56,7 +60,7 @@ export default function Hero() {
   }, []);
 
    useEffect(() => {
-      AOS.init();
+      AOS.init({duration:2000, once:true});
     }, []);
 const imageData = {
   [mascot.src]: "Mascot illustration representing the brand",
@@ -74,10 +78,10 @@ const imageData = {
       }}
     >
       <Navbar />
-      <div className="grid lg:grid-cols-4 md:grid-cols-3 gap- lg:mx-30 md:10 mx-5 items-end  ">
-        <div className="flex flex-col md:justify-between h-[450px] w-[300px] max-w-[400px] md:w-[400px] justify-center " >
-          <div className="" data-aos="fade-left">
-            <h1 className="text-3xl md:text-3xl leading-tight z-30 ">
+      <div className="grid lg:grid-cols-4 md:grid-cols-3 gap- lg:mx-30 md:10 mx-5 items-center  ">
+        <div className="flex flex-col md:justify-between h-[450px] w-[300px] max-w-[400px] md:w-[400px] justify-center gap-10" >
+          <div className="bg-amber-00 w-[340px] md:w-auto" data-aos="fade-left">
+            <h1 className="text-3xl md:text-3xl leading-tight z-30 text-center md:text-start">
               Open your{" "}
               <span className="inline-block relative animate-bounce">
                 <span className="invisible">Dreamm</span>
@@ -91,26 +95,26 @@ const imageData = {
               Account {/* <br className="hidden md:block" /> */}
               with Cards & Online Banking
             </h1>{" "}
-            <p className="text-zinc-400">
+            <p className="text-zinc-400 text-sm md:text-md">
               Empowering individuals, businesses, and communities with tailored
               financial solutions for over 30 years
             </p>
           </div>
-          <div className="space-y-4 mt-5">
-            <div className="flex gap-2">
+          <div className="md:space-y-4 mt-2 bg-amber-00 w-[350px] md:w-auto flex flex-col md:items-start items-center mb-5" data-aos="fade-up">
+            <div className="flex gap-2" >
               <Image
                 src={googlePlay}
                 alt="Google Play Store"
                 width={1000}
                 height={1000}
-                className="h-12 w-fit object-contain"
+                className="h-12 w-52 md:w-fit object-contain"
               />
               <Image
                 src={appstore}
                 alt="Apple App Store"
                 width={1000}
                 height={1000}
-                className="h-12 w-fit  object-contain"
+                className="h-12 w-52 md:w-fit  object-contain"
               />
             </div>
             <Image
@@ -118,25 +122,28 @@ const imageData = {
               alt="CBN Licensed"
               width={1000}
               height={1000}
-              className="h- w-78  object-contain mix-blend-multiply"
+              className="h- w-78  object-contain mix-blend-luminosity"
             />
           </div>
         </div>
         {/* hero image */}
-        <div className="col-span-2 place-self-start  max-w-[400x] md:max-w-full">
+        <div className="col-span-2 place-self-start  max-w-[300px] md:max-w-full bg-amber-00">
           <Image
             src={imageUrl}
             alt={imageData[imageUrl.src] || "Banking hero image"}
             width={1000}
             height={1000}
             // style={{ width: "900px" }}
-            className={` object-contain md:h-[600px] h-[500px]`}
+            className={` object-contain md:h-[600px] h-[500px] bg-amber-00`}
+            data-aos="fade-in"
+            data-aos-duration="4000"
           />
 
           {/* Card 1 */}
           <div
             className="bg-white absolute md:top-[500px] md:right-98 right-38 top-[800px] right[400px] w-fit md:p-5 md:px-6 p-3 rounded-lg flex items-start gap-8 shadow-2xl card animate-bounce"
             style={{ animationDuration: "7s" }}
+            data-aos="fade-left"
           >
             <div className="flex flex-col gap-2">
               <p className="text-sm">Total Income</p>
@@ -148,7 +155,7 @@ const imageData = {
           </div>
           {/* Card 2 */}
           <div
-            className="bg-white absolute md:top-92 top-[500px] lg:left-98 md:left-[650px] left-44 w-fit md:p-5 md:px-6  p-3 rounded-lg flex items-start gap-8 shadow-2xl card animate-bounce"
+            className="bg-white absolute md:top-92 top-[550px] lg:left-98 md:left-[650px] left-44 w-fit md:p-5 md:px-6  p-3 rounded-lg flex items-start gap-8 shadow-2xl card animate-bounce"
             style={{ animationDuration: "5s", animationDelay: "0.5s" }}
           >
             <div className="flex flex-col gap-2">
@@ -160,28 +167,28 @@ const imageData = {
             </span>
           </div>
         </div>
-        <div className="md:col-span-2 lg:col-span-1 col-span-1 md:w-[800px] lg:w-auto w-full bg-amber-00 mt-10">
-          <div className="flex lg:flex-col gap-12 bg-amber-00 lg:h-[450px] bg-amber-00 w-full items-center justify-center  bg-amber-00 mt-10">
-            <div>
-              <p className="text-5xl text-center font-bold text-primary  mb-2">
+        <div className="md:col-span-2 lg:col-span-1 col-span-1 md:w-[800px] lg:w-auto w-full bg-amber-00 md:mt-10 lg:mt-0 mt-0">
+          <div className="flex lg:flex-col gap-5 md:gap-12 bg-amber-00 lg:h-[450px] bg-amber-00 w-full items-center justify-center  bg-amber-00 mt-10">
+            <div data-aos="fade-right" data-aos-duration="1000">
+              <p className="md:text-5xl text-4xl text-center font-bold text-primary  mb-2">
                 {yearsCount}+
               </p>
 
               <div className="flex gap-1 items-center">
-                <p>Years of Service</p>
+                <p className=" md:text-md text-sm">Years of Service</p>
               </div>
             </div>
-            <div className="flex flex-col items-center">
-              <p className="text-5xl font-bold text-primary  mb-2">${revenueCount}M+</p>
+            <div className="flex flex-col items-center" data-aos="fade-right" data-aos-duration="2000">
+              <p className="md:text-5xl text-4xl font-bold text-primary  mb-2">${revenueCount}M+</p>
               <div className="flex gap-1 items-center">
-                <p className=" ">Yearly Revenue</p>
+                <p className=" md:text-md text-sm">Yearly Revenue</p>
               </div>
             </div>
-            <div className="flex flex-col items-center">
-              <p className="text-5xl font-bold text-primary  mb-2">{usersCount}M</p>
+            <div className="flex flex-col items-center" data-aos="fade-right" data-aos-duration="4000">
+              <p className="md:text-5xl text-4xl font-bold text-primary  mb-2">{usersCount}M</p>
 
               <div className="flex gap-1 items-center">
-                <p>Total Users</p>
+                <p className=" md:text-md text-sm">Total Users</p>
               </div>
             </div>
           </div>

@@ -17,7 +17,7 @@ export default function Carosuel() {
         setBgImage(images[(imageIndex + 1) % images.length]);
         setFade(true);
       }, 700);
-    }, 3000);
+    }, 5000);
 
     return () => clearInterval(interval);
   }, [imageIndex, images]);

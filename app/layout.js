@@ -1,4 +1,5 @@
 
+import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 import localFont from 'next/font/local';
 
@@ -27,11 +28,14 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`font-aeonik ${myFont.className}`}
-      >
-        {children}
-      </body>
+     <body
+  className={`font-aeonik ${myFont.className} overflow-x-hidden `}
+  suppressHydrationWarning={true}
+>
+  {/* <SmoothScroll/> */}
+  {children}
+</body>
+
     </html>
   );
 }
