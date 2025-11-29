@@ -63,9 +63,9 @@ export default function Navbar() {
           <button className="border-2 border-primary py-2 px-6 rounded-4xl text-l cursor-pointer">
             Sign in
           </button>
-          <button className="bg-primary text-white rounded-4xl px-8 text-l cursor-pointer">
-            Join LAPO
-          </button>
+          <Link href={"https://instant-account.lapo-nigeria.org/"} className="bg-primary text-white rounded-4xl px-8 py-3 text-l cursor-pointer">
+            Create Account
+          </Link>
         </div>
 
         <div
