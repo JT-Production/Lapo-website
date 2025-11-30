@@ -64,7 +64,7 @@ export default function Navbar() {
             Sign in
           </button>
           <button className="bg-primary text-white rounded-4xl px-8 text-l cursor-pointer">
-            Join LAPO
+            Create Account
           </button>
         </div>
 
