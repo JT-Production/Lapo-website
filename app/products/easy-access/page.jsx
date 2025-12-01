@@ -3,6 +3,7 @@ import React from "react";
 import Navbar from "@/components/Navbar";
 import ProductHero from "@/components/products/ProductsHero";
 import LoanGrid from "@/components/products/LoanGrid";
+import LoanShowcase from "@/components/products/LoanGrid";
 import LoanStepsSection from "@/components/products/LoanStep";
 import ProductFAQ from "@/components/products/ProductFAQ";
 import Footer from "@/components/Footer";
@@ -65,7 +66,8 @@ export default function EasyPage() {
           highlight=""
           subtitle="Enjoy flexible Loan options that meets all your life goals from your personal to business to education and property."
         />
-        <LoanGrid />
+
+        <LoanShowcase />
         <LoanStepsSection />
         <ProductFAQ
           subtitle={
