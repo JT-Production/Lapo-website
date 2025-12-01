@@ -224,7 +224,7 @@ export default function Navbar() {
                 />
 
                 <DropLink
-                  href="/products/regular-loan"
+                  href="/products/regular-loans"
                   pathname={pathname}
                   title="Regular Loan"
                   desc="Designed for group methodology"
