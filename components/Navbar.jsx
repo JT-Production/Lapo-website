@@ -33,8 +33,8 @@ export default function Navbar() {
   const navLinks = [
     { label: "About", href: "/about" },
     { label: "Product", href: "#", dropdown: true },
-    { label: "Sustainability", href: "/sustainability" },
-    { label: "Media", href: "/media" },
+    { label: "Sustainability", href: "/resources" },
+    { label: "Media", href: "/videos" },
     { label: "Contact Us", href: "/contact" },
   ];
 
@@ -201,8 +201,8 @@ export default function Navbar() {
                 />
 
                 <Link
-                  href="/products/savings"
-                  className="inline-block mt-3 bg-primary text-white px-5 py-2 rounded-full text-sm"
+                  href="/products/save"
+                  className="inline-block mt-3 cursor-pointer bg-primary text-white px-5 py-2 rounded-full text-sm"
                 >
                   View all Savings Products →
                 </Link>
@@ -238,7 +238,7 @@ export default function Navbar() {
                 />
 
                 <Link
-                  href="/products/loans"
+                  href="/products/easy-access"
                   className="inline-block mt-3 bg-primary text-white px-5 py-2 rounded-full text-sm"
                 >
                   View all Loan Products →
@@ -261,7 +261,7 @@ export default function Navbar() {
                 />
 
                 <DropLink
-                  href="/products/lapo-card"
+                  href="/products/card"
                   pathname={pathname}
                   title="LAPO MfB Card"
                   desc="Shop. Pay. Withdraw."
@@ -277,7 +277,7 @@ export default function Navbar() {
 
               <div className="space-y-4">
                 <DropLink
-                  href="/products/pos"
+                  href="/products/save"
                   pathname={pathname}
                   title="LAPO MfB PoS"
                   desc="Payment Solution to fuel your growth"
