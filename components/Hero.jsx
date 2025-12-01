@@ -14,10 +14,11 @@ import "aos/dist/aos.css";
 
 export default function Hero() {
   // const image = [mascot, phone, oldwoman];
-    const image = [{image: mascot, alt:'text'},
-    {image: phone, alt:'text'},
-      {image: oldwoman, alt:'text'},
-    ];
+  const image = [
+    { image: mascot, alt: "text" },
+    { image: phone, alt: "text" },
+    { image: oldwoman, alt: "text" },
+  ];
   const [imageUrl, setImageUrl] = useState(mascot);
   const [change, setChange] = useState(false);
   const [yearsCount, setYearsCount] = useState(0);
@@ -34,7 +35,7 @@ export default function Hero() {
         setChange(false);
       }, 300);
     }, 5000);
-   
+
     setImageUrl(mascot);
     return () => clearInterval(interval);
   }, []);
@@ -59,14 +60,14 @@ export default function Hero() {
     countUp(16, setUsersCount);
   }, []);
 
-   useEffect(() => {
-      AOS.init({duration:2000, once:true});
-    }, []);
-const imageData = {
-  [mascot.src]: "Mascot illustration representing the brand",
-  [phone.src]: "Mobile banking phone interface",
-  [oldwoman.src]: "Elderly woman smiling while using banking services",
-};
+  useEffect(() => {
+    AOS.init({ duration: 2000, once: true });
+  }, []);
+  const imageData = {
+    [mascot.src]: "Mascot illustration representing the brand",
+    [phone.src]: "Mobile banking phone interface",
+    [oldwoman.src]: "Elderly woman smiling while using banking services",
+  };
 
   return (
     <div
@@ -78,8 +79,8 @@ const imageData = {
       }}
     >
       <Navbar />
-      <div className="grid lg:grid-cols-4 md:grid-cols-3 gap- lg:mx-30 md:10 mx-5 items-center  ">
-        <div className="flex flex-col md:justify-between h-[450px] w-[300px] max-w-[400px] md:w-[400px] justify-center gap-10" >
+      <div className="grid lg:grid-cols-4 md:grid-cols-3 gap- lg:mx-30 md:10 mx-5 items-center  pt-20">
+        <div className="flex flex-col md:justify-between h-[450px] w-[300px] max-w-[400px] md:w-[400px] justify-center gap-10">
           <div className="bg-amber-00 w-[340px] md:w-auto" data-aos="fade-left">
             <h1 className="text-3xl md:text-3xl leading-tight z-30 text-center md:text-start">
               Open your{" "}
@@ -100,8 +101,11 @@ const imageData = {
               financial solutions for over 30 years
             </p>
           </div>
-          <div className="md:space-y-4 mt-2 bg-amber-00 w-[350px] md:w-auto flex flex-col md:items-start items-center mb-5" data-aos="fade-up">
-            <div className="flex gap-2" >
+          <div
+            className="md:space-y-4 mt-2 bg-amber-00 w-[350px] md:w-auto flex flex-col md:items-start items-center mb-5"
+            data-aos="fade-up"
+          >
+            <div className="flex gap-2">
               <Image
                 src={googlePlay}
                 alt="Google Play Store"
@@ -178,14 +182,26 @@ const imageData = {
                 <p className=" md:text-md text-sm">Years of Service</p>
               </div>
             </div>
-            <div className="flex flex-col items-center" data-aos="fade-right" data-aos-duration="2000">
-              <p className="md:text-5xl text-4xl font-bold text-primary  mb-2">${revenueCount}M+</p>
+            <div
+              className="flex flex-col items-center"
+              data-aos="fade-right"
+              data-aos-duration="2000"
+            >
+              <p className="md:text-5xl text-4xl font-bold text-primary  mb-2">
+                ${revenueCount}M+
+              </p>
               <div className="flex gap-1 items-center">
                 <p className=" md:text-md text-sm">Yearly Revenue</p>
               </div>
             </div>
-            <div className="flex flex-col items-center" data-aos="fade-right" data-aos-duration="4000">
-              <p className="md:text-5xl text-4xl font-bold text-primary  mb-2">{usersCount}M</p>
+            <div
+              className="flex flex-col items-center"
+              data-aos="fade-right"
+              data-aos-duration="4000"
+            >
+              <p className="md:text-5xl text-4xl font-bold text-primary  mb-2">
+                {usersCount}M
+              </p>
 
               <div className="flex gap-1 items-center">
                 <p className=" md:text-md text-sm">Total Users</p>

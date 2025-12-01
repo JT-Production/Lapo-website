@@ -17,8 +17,11 @@ export default function CTO() {
   }, []);
   return (
     <>
-      <div  className="lg:mx-30 md:mx-10 mx-5 mt-20 grid md:grid-cols-2 grid-cols-1 gap-4  place-content-between content-center ">
-        <p data-aos="fade-right" className="lg:text-5xl md:text-4xl text-4xl  md:w-[500px] ">
+      <div className="lg:mx-30 md:mx-10 mx-5 mt-20 grid md:grid-cols-2 grid-cols-1 gap-4  place-content-between content-center ">
+        <p
+          data-aos="fade-right"
+          className="lg:text-5xl md:text-4xl text-4xl  md:w-[500px] "
+        >
           Bank On the Go – Anytime, Anywhere!
         </p>
         <p data-aos="fade-left" className="w-[300px]  md:place-self-end">
@@ -32,7 +35,7 @@ export default function CTO() {
           style={{
             backgroundImage: `url(${bg1.src}) `,
           }}
-          className="ctobg z-50  px-10 pt-10 rounded-lg text-white flex flex-col justify-between items-center bg-amber-00 sm:h-[500px] md:h-[390px]  h-[390px]"
+          className="ctobg z-5 px-10 pt-10 rounded-lg text-white flex flex-col justify-between items-center bg-amber-00 sm:h-[500px] md:h-[390px]  h-[390px]"
         >
           <div className="flex flex-col items-center ">
             <p className="lg:text-3xl md:text-2xl text-3xl font-bold text-center">
@@ -46,7 +49,7 @@ export default function CTO() {
           <Image
             src={phone}
             alt="phone"
-            className="sm:w-60 w-72 z-10 mt-4.5 "
+            className="sm:w-60 w-72  mt-4.5 "
             data-aos="fade-up"
           />
         </div>
@@ -54,7 +57,7 @@ export default function CTO() {
           style={{
             backgroundImage: `url(${bg2.src}) `,
           }}
-          className="ctobg z-50  p-10 rounded-lg text-white flex flex-col justify-between items-center px-16 bg-amber-00 sm:h-[440px] md:h-[390px]  h-[390px]"
+          className="ctobg z-5  p-10 rounded-lg text-white flex flex-col justify-between items-center px-16 bg-amber-00 sm:h-[440px] md:h-[390px]  h-[390px]"
         >
           <div className="flex flex-col gap-1">
             <Image
@@ -62,7 +65,7 @@ export default function CTO() {
               alt="phone"
               width={1000}
               height={1000}
-              className="w-64 md:w-72 z-10 -translate-x-8"
+              className="w-64 md:w-72  -translate-x-8"
               data-aos="fade-down"
               data-aos-delay="1000"
             />
@@ -72,8 +75,8 @@ export default function CTO() {
               width={1000}
               height={1000}
               className="w-64 md:w-72 z-10 translate-x-10"
-               data-aos="fade-down"
-                 data-aos-delay="500"
+              data-aos="fade-down"
+              data-aos-delay="500"
             />
             <Image
               src={transfer1}
@@ -81,7 +84,7 @@ export default function CTO() {
               width={1000}
               height={1000}
               className=" w-64  md:w-72 -translate-x-10"
-               data-aos="fade-down"
+              data-aos="fade-down"
             />
           </div>
           <div className="flex flex-col items-center">
@@ -98,7 +101,7 @@ export default function CTO() {
           style={{
             backgroundImage: `url(${bg3.src}) `,
           }}
-          className="ctobg z-50  pt-10 rounded-lg text-white flex flex-col justify-between items-center bg-amber-00 sm:h-[440px] md:h-[390px]  h-[390px]"
+          className="ctobg z-5 pt-10 rounded-lg text-white flex flex-col justify-between items-center bg-amber-00 sm:h-[440px] md:h-[390px]  h-[390px]"
         >
           <div className="flex flex-col items-center">
             <p className="lg:text-3xl md:text-2xl text-3xl font-bold text-center ">
