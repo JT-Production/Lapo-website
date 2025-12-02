@@ -27,7 +27,7 @@ export default function ContactCards() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
         {/* EMAIL */}
         <div
-          className="rounded-2xl p-10 text-center bg-[#FBDCF7] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+          className="rounded-2xl p-10 text-center bg-[#012413] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
           data-aos="zoom-in"
         >
           <Image
@@ -39,8 +39,8 @@ export default function ContactCards() {
             data-aos="fade-up"
             data-aos-delay="200"
           />
-          <h3 className="font-semibold text-lg mb-2">Email</h3>
-          <p className="text-gray-600 text-sm">
+          <h3 className="font-semibold text-lg mb-2 text-white">Email</h3>
+          <p className="text-white text-sm">
             We're here to help
             <br />
             customersupport@lapo-nigeria.org
@@ -49,7 +49,7 @@ export default function ContactCards() {
 
         {/* CALL US */}
         <div
-          className="rounded-2xl p-10 text-center bg-[#FFF8D9] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+          className="rounded-2xl p-10 text-center bg-[#012413] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
           data-aos="zoom-in"
           data-aos-delay="150"
         >
@@ -62,8 +62,8 @@ export default function ContactCards() {
             data-aos="fade-up"
             data-aos-delay="350"
           />
-          <h3 className="font-semibold text-lg mb-2">Call us</h3>
-          <p className="text-gray-600 text-sm">
+          <h3 className="font-semibold text-lg mb-2  text-white">Call us</h3>
+          <p className="text-white text-sm">
             Mon–Fri from 8am to 5pm.
             <br />
             +2348139840230
@@ -72,7 +72,7 @@ export default function ContactCards() {
 
         {/* INSTANT RESPONSE */}
         <div
-          className="rounded-2xl p-10 text-center bg-[#E7FFE7] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+          className="rounded-2xl p-10 text-center bg-[#012413] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
           data-aos="zoom-in"
         >
           <Image
@@ -84,13 +84,15 @@ export default function ContactCards() {
             data-aos="fade-up"
             data-aos-delay="200"
           />
-          <h3 className="font-semibold text-lg mb-2">Get Instant response</h3>
-          <p className="text-gray-600 text-sm">Speak to our friendly team</p>
+          <h3 className="font-semibold text-lg mb-2  text-white">
+            Get Instant response
+          </h3>
+          <p className="text-white text-sm">Speak to our friendly team</p>
         </div>
 
         {/* HEAD OFFICE */}
         <div
-          className="rounded-2xl p-10 text-center bg-[#F3FFD8] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+          className="rounded-2xl p-10 text-center bg-[#012413] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
           data-aos="zoom-in"
           data-aos-delay="150"
         >
@@ -103,8 +105,10 @@ export default function ContactCards() {
             data-aos="fade-up"
             data-aos-delay="350"
           />
-          <h3 className="font-semibold text-lg mb-2">Head Office</h3>
-          <p className="text-gray-600 text-sm leading-relaxed">
+          <h3 className="font-semibold text-lg mb-2  text-white">
+            Head Office
+          </h3>
+          <p className="text-white text-sm leading-relaxed">
             Visit our office HQ.
             <br />
             LAPO PLACE, 15A Ikorodu–Ososun Road,

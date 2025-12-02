@@ -7,6 +7,8 @@ import HeroOverlaySection from "./SustainabilityHero";
 import SustainabilityIntegrationSection from "./SustainabilityIntegrationSection";
 import RelatedSustain from "./RelatedSustain";
 import EnvironmentTab from "./EnvironmentTab";
+import PrinciplesTab from "./PriniplesTab";
+import SDGTab from "./SDGTab";
 export default function SustainabilityTabs() {
   const tabs = [
     { id: "overview", label: "Overview" },
@@ -171,6 +173,18 @@ system at the stage.`}
         return (
           <div>
             <EnvironmentTab />
+          </div>
+        );
+      case "nsbp":
+        return (
+          <div>
+            <PrinciplesTab />
+          </div>
+        );
+      case "sdgs":
+        return (
+          <div>
+            <SDGTab />
           </div>
         );
       default:
