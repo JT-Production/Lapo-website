@@ -14,6 +14,7 @@ export default function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mediaOpen, setMediaOpen] = useState(false);
 
   // store timer safely
   const closeTimer = useRef(null);
@@ -23,7 +24,10 @@ export default function Navbar() {
   }, []);
 
   const startCloseTimer = () => {
-    closeTimer.current = setTimeout(() => setDropdownOpen(false), 200);
+    closeTimer.current = setTimeout(() => {
+      setDropdownOpen(false); // closes products dropdown
+      setMediaOpen(false); // closes media dropdown
+    }, 200);
   };
 
   const cancelCloseTimer = () => {
@@ -32,9 +36,9 @@ export default function Navbar() {
 
   const navLinks = [
     { label: "About", href: "/about" },
-    { label: "Product", href: "#", dropdown: true },
-    { label: "Sustainability", href: "/resources" },
-    { label: "Media", href: "/videos" },
+    { label: "Product", href: "/products/save", dropdown: true },
+    { label: "Sustainability", href: "/sustainability" },
+    { label: "Media", href: "/press-release", dropdownMedia: true },
     { label: "Contact Us", href: "/contact" },
   ];
 
@@ -72,13 +76,18 @@ export default function Navbar() {
                   cancelCloseTimer();
                   setDropdownOpen(true);
                 }
+                if (link.dropdownMedia) {
+                  cancelCloseTimer();
+                  setMediaOpen(true);
+                }
               }}
               onMouseLeave={() => {
                 if (link.dropdown) startCloseTimer();
+                if (link.dropdownMedia) startCloseTimer();
               }}
             >
-              {link.dropdown ? (
-                <span>{link.label}</span> // PRODUCT stays span to trigger dropdown
+              {link.dropdown || link.dropdownMedia ? (
+                <span>{link.label}</span>
               ) : (
                 <Link href={link.href}>{link.label}</Link>
               )}
@@ -88,11 +97,14 @@ export default function Navbar() {
 
         {/* Desktop CTA */}
         <div className="lg:flex justify-between gap-2 hidden">
-          <button className="border-2 border-primary py-2 px-6 rounded-4xl">
-            Sign in
-          </button>
           <Link
-            href="https://instant-account.lapo-nigeria.org/"
+            href="https://retail-mvp.lapo-nigeria.org/auth/login"
+            className="border-2 border-primary py-2 px-6 rounded-4xl"
+          >
+            Sign in
+          </Link>
+          <Link
+            href="https://test-instant-account.lapo-nigeria.org/"
             className="bg-primary text-white rounded-4xl px-8 py-3"
           >
             Create Account
@@ -156,6 +168,75 @@ export default function Navbar() {
             >
               Create Account
             </Link>
+          </div>
+        </div>
+      )}
+      {/* MEDIA DROPDOWN */}
+      {mediaOpen && (
+        <div
+          className="
+      absolute left-0 right-0 top-[85px]
+      bg-white p-10 rounded-3xl shadow-xl z-0
+    "
+          onMouseEnter={cancelCloseTimer}
+          onMouseLeave={startCloseTimer}
+        >
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {/* BLOGS */}
+            <div>
+              <p className="font-semibold text-xs mb-4 text-gray-500 tracking-wide">
+                BLOGS
+              </p>
+
+              <DropMediaLink
+                href="/newsroom"
+                pathname={pathname}
+                title="Press Release"
+                desc="Read about the breaking news of the Bank"
+              />
+
+              <DropMediaLink
+                href="/stories"
+                pathname={pathname}
+                title="Articles"
+                desc="Read about our articles to keep you up to date"
+              />
+            </div>
+
+            {/* GALLERY */}
+            <div>
+              <p className="font-semibold text-xs mb-4 text-gray-500 tracking-wide">
+                GALLERY
+              </p>
+
+              <DropMediaLink
+                href="/press"
+                pathname={pathname}
+                title="Pictures"
+                desc="View pictures from our archive"
+              />
+
+              <DropMediaLink
+                href="/videos"
+                pathname={pathname}
+                title="Videos"
+                desc="Watch and learn more about our impact stories."
+              />
+            </div>
+
+            {/* RESOURCES */}
+            <div>
+              <p className="font-semibold text-xs mb-4 text-gray-500 tracking-wide">
+                RESOURCES
+              </p>
+
+              <DropMediaLink
+                href="/resources"
+                pathname={pathname}
+                title="Resources"
+                desc="See our yearly reports, brand kits and more"
+              />
+            </div>
           </div>
         </div>
       )}
@@ -288,6 +369,22 @@ export default function Navbar() {
         </div>
       )}
     </div>
+  );
+}
+function DropMediaLink({ href, pathname, title, desc }) {
+  const isActive = pathname === href;
+
+  return (
+    <Link
+      href={href}
+      className={`
+        block p-3 rounded-xl transition
+        ${isActive ? "bg-[#FFEFD9]" : "hover:bg-gray-100"}
+      `}
+    >
+      <p className="text-sm font-semibold">{title}</p>
+      <p className="text-xs text-gray-600">{desc}</p>
+    </Link>
   );
 }
 

@@ -13,10 +13,26 @@ import phoneMock from "../../assets/images/career-phone.png";
 
 export default function CareersPage() {
   const jobs = [
-    { role: "Client Onboarding Quality", team: "LAPO MFB", office: "Lagos, Nigeria" },
-    { role: "Client Onboarding Quality", team: "LAPO MFB", office: "Lagos, Nigeria" },
-    { role: "Client Onboarding Quality", team: "LAPO MFB", office: "Lagos, Nigeria" },
-    { role: "Client Onboarding Quality", team: "LAPO MFB", office: "Lagos, Nigeria" },
+    {
+      role: "Client Onboarding Quality",
+      team: "LAPO MFB",
+      office: "Lagos, Nigeria",
+    },
+    {
+      role: "Client Onboarding Quality",
+      team: "LAPO MFB",
+      office: "Lagos, Nigeria",
+    },
+    {
+      role: "Client Onboarding Quality",
+      team: "LAPO MFB",
+      office: "Lagos, Nigeria",
+    },
+    {
+      role: "Client Onboarding Quality",
+      team: "LAPO MFB",
+      office: "Lagos, Nigeria",
+    },
   ];
 
   const lifeCards = [
@@ -109,8 +125,8 @@ export default function CareersPage() {
           </h1>
           <p className="text-gray-600 text-sm md:text-base mt-4 max-w-2xl mx-auto">
             As a development-focused organization, we believe in people
-            empowerment by the provision of gainful employment and other
-            social interventions.
+            empowerment by the provision of gainful employment and other social
+            interventions.
           </p>
         </div>
 
@@ -132,7 +148,9 @@ export default function CareersPage() {
                 className="flex items-center bg-[#F7F7F7] rounded-xl md:rounded-full px-4 h-11 cursor-pointer"
                 onClick={() => setDeptOpen(!deptOpen)}
               >
-                <span className="text-sm text-gray-600 flex-1">{deptValue}</span>
+                <span className="text-sm text-gray-600 flex-1">
+                  {deptValue}
+                </span>
                 <IoChevronDown className="text-gray-500" />
               </div>
 
@@ -191,7 +209,7 @@ export default function CareersPage() {
       </section>
 
       {/* OPEN POSITIONS */}
-      <section className="max-w-6xl mx-auto px-6 mt-20">
+      <section className="lg:mx-30 md:mx-10  mx-auto px-6 mt-20">
         <div className="text-center mb-10">
           <h2 className="text-lg font-semibold">Open Position</h2>
           <p className="text-sm text-gray-600 mt-2 max-w-xl mx-auto">
@@ -238,7 +256,7 @@ export default function CareersPage() {
       </section>
 
       {/* WHY WORK (AUTO-LOOP + SLIDE/CROSSFADE) */}
-      <section ref={sectionRef} className="max-w-5xl mx-auto px-6 mt-20">
+      <section ref={sectionRef} className="lg:mx-30 md:mx-10  px-6 mt-20">
         <h2 className="text-center text-lg font-semibold mb-10">
           Why work at LAPO Microfinance Bank?
         </h2>
@@ -288,7 +306,7 @@ export default function CareersPage() {
 
           {/* RIGHT: IMAGE WITH SLIDE+FADE */}
           <div
-            key={activeStep + '-img'}
+            key={activeStep + "-img"}
             className="rounded-2xl overflow-hidden shadow-md transition-all duration-700 animate-[fadeSlideIn_.6s_ease]"
           >
             <Image
@@ -301,14 +319,17 @@ export default function CareersPage() {
       </section>
 
       {/* LIFE AT LAPO */}
-      <section className="max-w-6xl mx-auto px-6 mt-20 mb-16">
+      <section className="lg:mx-30 md:mx-10 px-6 mt-20 mb-16">
         <h2 className="text-center text-lg font-semibold mb-10">
           Life at LAPO Microfinance Bank
         </h2>
 
         <div className="grid md:grid-cols-3 gap-6">
           {lifeCards.map((card, index) => (
-            <div key={index} className="relative rounded-2xl overflow-hidden shadow-md group">
+            <div
+              key={index}
+              className="relative rounded-2xl overflow-hidden shadow-md group"
+            >
               <Image
                 src={card.image}
                 alt={card.title}
@@ -320,9 +341,7 @@ export default function CareersPage() {
               {/* Top Circle + Hover Learn More */}
               <div className="absolute top-4 right-4">
                 <div className="relative">
-                  <button
-                    className="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-black text-lg font-medium hover:scale-105 transition-all peer"
-                  >
+                  <button className="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-black text-lg font-medium hover:scale-105 transition-all peer">
                     ↗
                   </button>
 
@@ -358,14 +377,15 @@ export default function CareersPage() {
       </section>
 
       {/* APP */}
-      <section className="max-w-5xl mx-auto px-6 mb-20">
+      <section className="lg:mx-30 md:mx-10px-6 mb-20">
         <div className="bg-white rounded-3xl shadow-md px-6 md:px-10 py-10 grid md:grid-cols-[0.55fr_0.45fr] gap-10 items-center">
           <div>
             <h3 className="text-lg font-semibold mb-3">
               Bank On the Go – Anytime, Anywhere!
             </h3>
             <p className="text-sm text-gray-600 mb-4">
-              Download LAPO’s mobile app for seamless banking, savings, and loans—right at your fingertips.
+              Download LAPO’s mobile app for seamless banking, savings, and
+              loans—right at your fingertips.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 mt-4">
