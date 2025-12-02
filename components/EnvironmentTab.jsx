@@ -4,6 +4,10 @@ import React from "react";
 import SustainabilityCommitment from "./SustainabilityCommitment";
 import ESGPillars from "./Pillars";
 import ESGImplementation from "./ESGImplementation";
+import AHLSSection from "./AHLSection";
+import CleanEnergyPrograms from "./CleanEnergy";
+import WorkplaceSafety from "./WorkPlaceSafety";
+import ProductCTA from "./products/ProductCTA";
 
 export default function EnvironmentTab() {
   return (
@@ -37,6 +41,10 @@ export default function EnvironmentTab() {
           </p>
         </div>
       </section>
+      <AHLSSection />
+      <CleanEnergyPrograms />
+      <WorkplaceSafety />
+      <ProductCTA />
     </div>
   );
 }
