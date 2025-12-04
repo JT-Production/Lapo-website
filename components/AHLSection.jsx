@@ -30,7 +30,7 @@ export default function AHLSSection() {
   }, []);
 
   return (
-    <section className="bg-[#F2F2F4] py-16 px-6 md:px-0">
+    <section className="bg-[#F2F2F4] py-16  md:px-0">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
         {/* TEXT */}
         <div>

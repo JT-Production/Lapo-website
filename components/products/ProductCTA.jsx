@@ -3,7 +3,7 @@ import React from "react";
 
 export default function ProductCTA() {
   return (
-    <section className="mt-24 px-4 w-full  ">
+    <section className="mt-24  w-full  ">
       <div
         className="
           bg-[#E58600] 

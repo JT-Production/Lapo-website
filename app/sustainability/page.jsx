@@ -11,7 +11,7 @@ export default function SustainabilityPage() {
   return (
     <div className="bg-[#F3F3F3] min-h-screen">
       <Navbar />
-      <div className="lg:mx-30 md:mx-10  pt-32">
+      <div className="lg:mx-30 md:mx-10 mx-4  pt-32">
         <OrangeHero
           title="Creating a Better Tomorrow, Today."
           highlight=""

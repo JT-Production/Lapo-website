@@ -55,7 +55,7 @@ export default function SavingsPage() {
     <div className="bg-[#F3F3F3] min-h-screen">
       <Navbar />
 
-      <div className="lg:mx-30 md:mx-10  pt-32">
+      <div className="lg:mx-30 md:mx-10 mx-4 pt-32">
         <ProductHero
           title="My Pikin & I "
           highlight="Savings Account"
@@ -63,7 +63,7 @@ export default function SavingsPage() {
         />
 
         {/* MAIN TWO-COLUMN LAYOUT */}
-        <div className="grid grid-cols-1 md:grid-cols-[0.65fr_0.35fr] gap-8 items-stretch mt-16">
+        <div className="grid grid-cols-1 md:grid-cols-[0.65fr_0.35fr] gap-8 lg:items-stretch mt-16">
           {/* LEFT COLUMN */}
           <div className="flex flex-col gap-8 h-full">
             <ProductDetails text=" My Pikin & I Savings Account is one of the bank’s deposit product targeted at parents who want to  invest in their children’s future. It gives clients opportunity to save and earn attractive interest,  get free insurance for the first one year (subject to qualification criteria).  With opening balance as little as N200, the savings account enables parents save for the  future of their wards and the account can be handed over to the child/ward at 18 years and above." />

@@ -23,7 +23,7 @@ export default function SaveFeatures() {
   ];
 
   return (
-    <section className="px-5 py-20 bg-[#F3F3F3]">
+    <section className=" py-20 bg-[#F3F3F3]">
       {/* TITLE */}
       <h2 className="text-center text-3xl md:text-4xl  mb-14">
         Unlock Your Financial Potential with <br className="hidden md:block" />{" "}

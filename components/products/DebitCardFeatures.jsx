@@ -28,7 +28,7 @@ export default function DebitCardFeatures() {
   ];
 
   return (
-    <section className="px-5 py-20 bg-[#F3F3F3]">
+    <section className=" py-20 bg-[#F3F3F3]">
       {/* TITLE */}
       <h2 className="text-center text-3xl md:text-4xl  mb-14">
         Why Choose the LAPO MfB Debit <br className="hidden md:block" /> Card?

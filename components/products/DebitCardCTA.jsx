@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function DebitCardCTA() {
   return (
-    <section className="px-5 md:px-20 lg:px-32 py-20 bg-[#F3F3F3]">
+    <section className=" md:px-20 lg:px-32 py-20 bg-[#F3F3F3]">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
         {/* LEFT TEXT */}
         <div className="space-y-4">
