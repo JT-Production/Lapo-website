@@ -14,7 +14,7 @@ export default function LoanShowcase() {
           help you achieve your financial goals with ease.
         </p>
       </div>
-      <div className="px-10 space-y-7">
+      <div className="lg:px-10 space-y-7">
         <LoanItemRight
           title="Regular Loan"
           description="This loan product is designed to operate on a group (union) methodology."

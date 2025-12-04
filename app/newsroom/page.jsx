@@ -103,7 +103,7 @@ export default function NewsRoom() {
       </div>
 
       {/* MAIN FEATURED PRESS */}
-      <div className="max-w-7xl mx-auto px-6">
+      <div className=" mx-auto px-6">
         <div className="bg-white rounded-xl shadow-md overflow-hidden flex flex-col lg:flex-row">
           {/* TEXT */}
           <div className="p-8 lg:w-1/2">
@@ -137,12 +137,11 @@ export default function NewsRoom() {
       </div>
 
       {/* PRESS LIST */}
-      <div className="max-w-7xl mx-auto px-6 mt-16">
+      <div className=" mx-auto px-6 mt-16">
         <h2 className="text-xl font-semibold mb-6">All Press Releases</h2>
 
         {/* SEARCH + SORT */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10">
-          
           {/* SEARCH */}
           <div className="flex items-center w-full md:w-1/2 bg-white shadow-sm border rounded-full px-4 h-12">
             <input

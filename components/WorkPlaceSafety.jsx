@@ -10,7 +10,7 @@ export default function WorkplaceSafety() {
   }, []);
 
   return (
-    <section className="bg-[#F2F2F4] py- px-6 md:px-16">
+    <section className="bg-[#F2F2F4] py-  md:px-16">
       {/* Heading */}
       <h2
         className="text-center text-3xl md:text-4xl  mb-14"

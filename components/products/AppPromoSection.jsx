@@ -11,7 +11,7 @@ export default function AppPromoSection() {
   return (
     <section className="bg-[#F3F3F3] py-20 md:py-28 relative overflow-hidden">
       {/* Heading */}
-      <div className="text-center px-4">
+      <div className="text-center lg:px-4">
         <h1 className="text-3xl md:text-5xl  leading-tight">
           Your Money, <span className="text-primary">Your Way</span> – In
           <br className="hidden md:block" /> Just a Few Taps!

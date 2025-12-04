@@ -25,7 +25,7 @@ const products = [
 export default function RelatedSustain() {
   return (
     <div className="mt-28">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-4 md:px-10">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:px-10">
         {products.map((p, i) => (
           <div
             key={i}

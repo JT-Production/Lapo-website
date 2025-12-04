@@ -44,7 +44,7 @@ export default function MsmePage() {
     <div className="bg-[#F3F3F3] min-h-screen">
       <Navbar />
 
-      <div className="lg:mx-30 md:mx-10  pt-32">
+      <div className="lg:mx-30 md:mx-10 mx-4  pt-32">
         <OrangeHero
           title="MSME"
           highlight="Loan"
@@ -59,7 +59,7 @@ export default function MsmePage() {
           ]}
         />
         {/* MAIN TWO-COLUMN LAYOUT */}
-        <div className="grid grid-cols-1 md:grid-cols-[0.65fr_0.35fr] gap-8 items-stretch mt-16">
+        <div className="grid grid-cols-1 md:grid-cols-[0.65fr_0.35fr] gap-8 lg:items-stretch mt-16">
           {/* LEFT COLUMN */}
           <div className="flex flex-col gap-8 h-full">
             <ProductDetails text=" Irrespective of the sector your enterprise is operating, LAPO MfB is willing to support you with  a credit facility up to N5,000,000 to expand the enterprise.. Big businesses require big loans. The LAPO Microfinance Bank “MSME Loan” is a credit product  designed specifically to support Micro, Small and Medium Enterprises (MSMEs) operators in Nigeria. Irrespective of the sector your enterprise is operating, LAPO MfB is willing to support you with a  credit facility as low as 50,000 and as high as 100 million to expand the enterprise.  At an affordable interest rate, Nigerian MSMEs can now maximize their potentials with our loan  scheme for the expansion of their businesses." />

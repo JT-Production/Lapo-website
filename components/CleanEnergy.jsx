@@ -11,7 +11,7 @@ export default function CleanEnergyPrograms() {
   }, []);
 
   return (
-    <section className="bg-[#F2F2F4] py-16 px-6 md:px-0">
+    <section className="bg-[#F2F2F4] py-16  md:px-0">
       {/* Heading */}
       <div className="text-center mb-14">
         <h2 className="text-3xl md:text-4xl  mb-4">Clean Energy Programs</h2>
