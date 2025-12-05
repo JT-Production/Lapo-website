@@ -4,6 +4,7 @@ import Image from "next/image";
 import React, { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import Link from "next/link";
 
 export default function ComplaintsSection() {
   useEffect(() => {
@@ -41,15 +42,17 @@ export default function ComplaintsSection() {
               <br />
               Click the button below to fill the complaint form.
             </p>
+            <br />
 
-            <button
+            <Link
               className="
-              bg-primary text-white text-sm px-6 py-3 rounded-lg mt-6 
+              bg-primary text-white text-sm px-6 py-3 rounded-lg mt-20 
               hover:bg-primary/90 transition
             "
+            href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=v7KkaHTAt0SCLD6KFMusbTrFDJt9VQdHseqng7lsr61UMTZFSDBGTDc2UU9GWjczQ1lLOEozQTIyRS4u&route=shorturl"
             >
               Click Here
-            </button>
+            </Link>
           </div>
 
           {/* RIGHT IMAGE */}

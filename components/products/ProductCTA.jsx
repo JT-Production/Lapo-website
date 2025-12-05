@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import React from "react";
 
 export default function ProductCTA() {
@@ -30,7 +31,8 @@ export default function ProductCTA() {
           {/* Buttons */}
           <div className="mt-8 flex justify-center gap-4 flex-wrap">
             {/* Contact Us Button */}
-            <button
+            <Link
+            href={"/contact"}
               className="
               bg-black text-white 
               px-6 py-3 rounded-xl 
@@ -39,7 +41,7 @@ export default function ProductCTA() {
             "
             >
               Contact Us
-            </button>
+            </Link>
 
             {/* Download App Button */}
             <button

@@ -4,6 +4,7 @@ import Image from "next/image";
 import React, { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import Link from "next/link";
 
 export default function ContactCards() {
   useEffect(() => {
@@ -71,9 +72,10 @@ export default function ContactCards() {
         </div>
 
         {/* INSTANT RESPONSE */}
-        <div
+        <Link
           className="rounded-2xl p-10 text-center bg-[#012413] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
           data-aos="zoom-in"
+          href={"https://api.whatsapp.com/send/?phone=08150553264&text&type=phone_number&app_absent=0"}
         >
           <Image
             src="https://res.cloudinary.com/dbpjskran/image/upload/v1764651594/256c63ba37e94694ac0c03bd7ae61a0d09ee0b2d_gqwq9u.png"
@@ -84,11 +86,12 @@ export default function ContactCards() {
             data-aos="fade-up"
             data-aos-delay="200"
           />
+
           <h3 className="font-semibold text-lg mb-2  text-white">
             Get Instant response
           </h3>
           <p className="text-white text-sm">Speak to our friendly team</p>
-        </div>
+        </Link>
 
         {/* HEAD OFFICE */}
         <div

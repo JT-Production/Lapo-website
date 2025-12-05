@@ -29,7 +29,7 @@ export default function Footer() {
         />
       </div>
 
-      <div className="relative containe mx-auto px-4 md:px-4 lg:px-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="relative containe mx-auto px-4 md:px-4 lg:px-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
         {/* Logo + Description */}
         <div>
           <div className="flex items-center gap-2 mb-4">
@@ -68,16 +68,36 @@ export default function Footer() {
 
         {/* Home */}
         <div>
-          <h3 className="font-semibold text-lg mb-4">Home</h3>
+          <h3 className="font-semibold text-lg mb-4">Products</h3>
           <ul className="space-y-3 text-gray-300">
             {[
-              { label: "Product Features", href: "/" },
-              { label: "Benefits", href: "/" },
-              { label: "How To Use", href: "/" },
-              { label: "Key Features", href: "/" },
-              { label: "Pricing", href: "/" },
-              { label: "Testimonials", href: "/" },
-              { label: "FAQ's", href: "/" },
+              { label: "Savings", href: "/products/save" },
+              { label: "Cards", href: "/products/card" },
+              { label: "Loans", href: "/products/easy-access" },
+              { label: "PoS", href: "/" },
+              { label: "Digital Banking", href: "/products/mobile-app" },
+            ].map((item, index) => (
+              <li key={index}>
+                <Link
+                  href={item.href}
+                  className="hover:text-white cursor-pointer transition"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="font-semibold text-lg mb-4">Company</h3>
+          <ul className="space-y-3 text-gray-300">
+            {[
+              { label: "About Us", href: "/about" },
+              { label: "Careers", href: "/career" },
+              { label: "Resources", href: "/resources" },
+              { label: "Awards", href: "/about" },
+              { label: "Board and Executives", href: "/about" },
+              { label: "Sustainability", href: "/sustainability" },
             ].map((item, index) => (
               <li key={index}>
                 <Link
@@ -93,15 +113,12 @@ export default function Footer() {
 
         {/* App */}
         <div>
-          <h3 className="font-semibold text-lg mb-4">App</h3>
+          <h3 className="font-semibold text-lg mb-4">Media</h3>
           <ul className="space-y-3 text-gray-300">
             {[
-              { label: "Mobile App", href: "/products/mobile-app" },
-              {
-                label: "Desktop App",
-                href: "https://retail-mvp.lapo-nigeria.org/auth/login",
-              },
-              { label: "How To Use", href: "/products/easy-access" },
+              { label: "Articles", href: "/stories" },
+              { label: "Gallery", href: "/press" },
+              { label: "Press Release", href: "/newsroom" },
             ].map((item) => (
               <li key={item.label}>
                 <Link
@@ -117,15 +134,12 @@ export default function Footer() {
 
         {/* All Pages */}
         <div>
-          <h3 className="font-semibold text-lg mb-4">All Pages</h3>
+          <h3 className="font-semibold text-lg mb-4">Contact</h3>
           <ul className="space-y-3 text-gray-300">
             {[
-              { label: "Home", href: "/" },
-              { label: "App", href: "/products/mobile-app" },
-              { label: "Cards", href: "/products/card" },
-              { label: "Stories", href: "/stories" },
-
-              { label: "Contact", href: "/contact" },
+              { label: "Email", href: "/contact" },
+              { label: "Support", href: "/contact" },
+              { label: "Branch Locator", href: "/contact" },
             ].map((item) => (
               <li key={item.label}>
                 <Link

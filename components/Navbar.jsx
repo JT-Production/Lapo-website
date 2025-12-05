@@ -46,7 +46,7 @@ export default function Navbar() {
     <div className="">
       <div className="fixed z-50 w-full px-4">
         <div
-          className="bg-[#FFCA95] p-3.5 w-full flex justify-between items-center 
+          className="bg-[#FFCA95] p-3.5 w-full flex justify-between items-center  
                rounded-[40px] shadow-md"
           data-aos="fade-down"
         >

@@ -93,7 +93,7 @@ export default function CTO() {
               <span className="text-primary">transactions</span>
             </p>
             <p className="text-center text-sm w-[230px]">
-              Banking made simpleopen your account in 5 minutes
+              Banking made simple open your account in 5 minutes
             </p>
           </div>
         </div>

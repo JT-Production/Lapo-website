@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import React, { useState } from "react";
 import { FiChevronUp } from "react-icons/fi";
 
@@ -51,9 +52,9 @@ export default function ProductFAQ({ title, subtitle, faqs }) {
       {/* CONTACT */}
       <div className="text-center mt-16">
         <p className="text-gray-700 mb-3">Still have questions?</p>
-        <button className="bg-[#FF9800] cursor-pointer text-white px-6 py-2 rounded-xl">
+        <Link href={"/contact"} className="bg-[#FF9800] cursor-pointer text-white px-6 py-2 rounded-xl">
           Contact us
-        </button>
+        </Link>
       </div>
     </div>
   );
